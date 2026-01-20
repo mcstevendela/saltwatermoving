@@ -1,0 +1,41 @@
+<div
+	class="relative w-auto mr-auto menu-wrap">
+	{# menu container #}
+	{% if menu %}
+		<nav class="p-0 mx-auto text-white nav" aria-label="main-navigation">
+			<ul class="flex flex-row items-center text-lg capitalize">
+				{% for item in menu.items %}
+					<li class="top-menu-link {{ item.classes | join(' ') }}">
+						{% if item.children %}
+							<a class=" nav-link letter-spacing-1" href="{{ item.link }}" target="{{ item.target }}">
+								<span>{{ item.title }}</span><img src="/wp-content/uploads/2026/01/arrow-down.svg" class="inline-block w-3 h-3 ml-2 injectable fill-white" title="Arrow Down" alt="Arrow Down"></a>
+							<ul class='drop-menu'>
+								{% for child in item.children %}
+									<li class="pb-1 dropdown-link">
+										<a class=" nav-link letter-spacing-1" target="{{ child.target }}" href="{{ child.link }}">
+											<span>{{ child.title }}</span>
+											{% if child.children %}
+											<img src="/wp-content/uploads/2026/01/arrow-down.svg" class="inline-block w-3 h-3 ml-2 injectable fill-white" title="Arrow Down" alt="Arrow Down">
+											{% endif %}
+										</a>
+										{% if child.children %}
+											<ul class='drop-grand-menu'>
+												{% for grandchild in child.children %}
+													<li class="pb-1 dropdown-grand-link">
+														<a class=" nav-link letter-spacing-1" target="{{ grandchild.target }}" href="{{ grandchild.link }}">{{ grandchild.title }}</a>
+													</li>
+												{% endfor %}
+											</ul>
+										{% endif %}
+									</li>
+								{% endfor %}
+							</ul>
+						{% else %}
+							<a class=" nav-link letter-spacing-1" href="{{ item.link }}" target="{{ item.target }}">{{ item.title }}</a>
+						{% endif %}
+					</li>
+				{% endfor %}
+			</ul>
+		</nav>
+	{% endif %}
+</div>

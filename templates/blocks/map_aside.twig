@@ -1,0 +1,38 @@
+{#
+  Title: Map Aside
+  Description: Map with Content block
+  Category: formatting
+  Icon: location-alt
+  Keywords: map
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+<section class="template09-mapaside template09-h__600 flex flex-row justify-center items-center">
+	<div class="container mx-auto w-full flex flex-wrap items-center relative text-center section-spacing ">
+		<article class="w-full lg:w-6/12 text-center lg:text-left p-8 ">
+			{% if fields.title %}
+				<h2 class="mb-8 text-4xl font-header text-white">{{ fields.title}}</h2>
+			{% endif %}
+			{% if fields.description %}
+				<h3 class="mb-2 tracking-wider font-header text-white">{{ fields.description }}</h3>
+			{% endif %}
+			{% if fields.button %}
+			<a href="{{fields.button.url}}" class="btn relative inline-block btn-primary" data-aos="fade-in"
+				data-aos-offset="-550" data-aos-delay="250" data-aos-duration="550"
+				data-aos-once="true">{{fields.button.title}}</a>
+			{% endif %}
+		</article>
+		{% if fields.map_embed %}
+		<div class="w-full lg:w-6/12 location-wrapper mx-aut p-8" data-aos="fade-left" data-aos-offset="-250"
+			data-aos-delay="250" data-aos-duration="450" data-aos-once="true">
+			{{ fields.map_embed }}
+		</div>
+		{% endif %}
+
+	</div>
+</section>

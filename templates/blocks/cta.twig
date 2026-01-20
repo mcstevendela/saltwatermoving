@@ -1,0 +1,47 @@
+{#
+  Title: CTA
+  Description: Call To Action block
+  Category: rotatedigital-blocks
+  Icon: table-row-before
+  Keywords: offer
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+<section class="template09-cta section-spacing h-auto w-full relative {{ block.className }}">
+	{# Overlay #}
+	<div class="container relative bg-white border-xl px-8 mx-auto {% if fields.cta_layout %}flex flex-col{% else %}flex flex-col md:flex-row flex-wrap justify-center lg:justify-between{% endif %} py-10 text-white">
+		{% if fields.cta_title and fields.cta_subtitle%}
+			<div class="{% if fields.cta_layout %} mb-8{% else %}mb-4 lg:mb-0{% endif %}">
+				{% if fields.cta_title %}
+					<h2 class="mb-4 text-3xl text-secondary text-center md:text-left md:text-6xl font-tagline heading-g uppercase">{{ fields.cta_title}}</h2>
+				{% endif %}
+				{% if fields.cta_subtitle %}
+					<h3 class="relative z-20 leading-relaxed text-normal text-secondary text-center md:text-left">{{ fields.cta_subtitle}}</h3>
+				{% endif %}
+			</div>
+		{% else %}
+		{% if fields.cta_title %}
+			<h2 class="mb-4 text-3xl text-white text-center md:text-left md:text-6xl font-tagline heading-g uppercase">{{ fields.cta_title}}</h2>
+		{% endif %}
+		{% if fields.cta_subtitle %}
+			<h3 class="relative z-20 leading-relaxed text-normal text-white text-center md:text-left">{{ fields.cta_subtitle}}</h3>
+		{% endif %}
+		{% endif %}
+		{% for button in fields.cta_button %}
+			<a href="{{ button.btn_link.url}}" class="{{ button.btn_style }} flex self-baseline w-content tracking-wider font-medium text-center {% if fields.cta_layout %} mx-auto md:ml-0 {% else %} mx-auto lg:mr-0{% endif %}">
+				{% if button.icon %}
+					<img src="{{button.icon.url}}" alt="{{button.icon.alt}}" class="injectable inline-block fill-white h-5 w-5 mr-2">
+				{% endif %}
+				<span class='text-xl'>{{button.btn_link.title}}</span>
+			</a>
+		{% endfor %}
+		{% if fields.cta_section_image %}
+			<img src="{{fields.cta_section_image.url}}" alt="{{fields.cta_section_image.alt}}" class="w-full max-w-max h-auto absolute truck-image">
+		{% endif %}
+	</div>
+</section>

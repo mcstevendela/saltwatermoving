@@ -1,0 +1,23 @@
+.template09-main-banner {
+    &.v4 {
+        .mobile-overlay{
+            position: absolute;
+            &::after {
+                content: '';
+                position: absolute;
+                background: rgba(255,255,255,.9);
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+            }
+            @screen lg {
+                position: relative;
+                &::after {
+                    content: none;
+                }
+            }
+        }
+    }
+}

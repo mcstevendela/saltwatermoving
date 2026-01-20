@@ -1,0 +1,36 @@
+.logo {
+    width: 100%;
+    max-width: 163px;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 100;
+
+    @screen md {
+        max-width: 183px;
+    }
+}
+
+.big-logo {
+    @extend .logo;
+    width: 200px;
+}
+
+a,
+img {
+    transition: all .25s;
+}
+
+.responsive-image {
+    width: 100%;
+    height: 100%;
+}
+
+.image-cover {
+    object-fit: cover;
+}
+
+.img-fluid {
+    max-height: 100%;
+    height: auto;
+}

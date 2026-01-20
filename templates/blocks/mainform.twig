@@ -1,0 +1,36 @@
+{#
+  Title: Mainform
+  Description: Main Form Section
+  Category: rotatedigital-blocks
+  Icon: email
+  Keywords: infolist
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+
+<section class="template09-mainform section-spacing bg-dark {{ block.className }}">
+	<div class="container mx-auto flex flex-col text-center pb-2">
+		{% if fields.description and fields.title %}
+			<div class="container flex flex-col pb-1 mx-auto text-center lg:mb-8">
+				<h2 class="mb-4 text-3xl text-white capitalize md:text-6xl font-tagline">{{ fields.title}}</h2>
+				<p class="text-lg text-white font-body max-w-[560px] mx-auto">{{ fields.description }}</p>
+			</div>
+		{% else %}
+			{% if fields.title %}
+				<h2 class="mb-8 text-3xl text-white text-center capitalize md:text-6xl font-tagline">{{ fields.title}}</h2>
+			{% endif %}
+			{% if fields.description %}
+				<p class="text-lg text-white font-body max-w-[560px] mx-auto">{{ fields.description }}</p>
+			{% endif %}
+		{% endif %}
+	</div>
+	<div class="w-auto md:w-10/12 lg:w-8/12 xl:w-6/12 mx-4 md:mx-auto shadow-2xl rounded-2xl bg-dark p-10"
+		data-aos="fade-up" data-aos-offset="-350" data-aos-delay="150" data-aos-duration="350" data-aos-once="true">
+		{{fn('do_shortcode', fields.mainform_shortcode|striptags)}}
+	</div>
+</section>

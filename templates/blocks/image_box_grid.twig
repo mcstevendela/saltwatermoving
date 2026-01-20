@@ -1,0 +1,62 @@
+{#
+  Title: Image Box Grid
+  Description: A grid section with image boxes.
+  Category: formatting
+  Icon: format-image
+  Keywords: about
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right 
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+<section class="template09-imagebox section-spacing {{ block.className }}">
+	{% if fields.description and fields.title %}
+		<div class="container flex flex-col pb-1 mx-auto text-center lg:mb-8">
+			<h2 class="mb-4 text-3xl text-white capitalize md:text-6xl font-tagline heading-g">{{ fields.title}}</h2>
+			<p class="text-lg text-white font-body max-w-[560px] mx-auto">{{ fields.description }}</p>
+		</div>
+	{% else %}
+		{% if fields.title %}
+			<h2 class="mb-4 text-3xl text-white capitalize md:text-6xl font-tagline heading-g text-center">{{ fields.title}}</h2>
+		{% endif %}
+		{% if fields.description %}
+			<h3 class="text-lg text-white font-body max-w-[560px] mx-auto">{{ fields.description }}</h3>
+		{% endif %}
+	{% endif %}
+	{% if fields.box %}
+		<div class="container flex flex-col mx-auto mt-8">
+			<div class="grid w-full grid-cols-1 gap-6 md:grid-cols-2 services">
+				{% for item in fields.box %}
+					<article class="w-full px-8 py-10 mx-auto text-left text-white {% if item.add_background %}bg-primary {% endif %} " data-aos=" fade-up" data-aos-offset=" 150" data-aos-delay=" {{loop.index}} 50" data-aos-duration=" 2* {{loop.index}} 50" data-aos-once=" true" 
+						style="background-image:url('{{ item.image.url }})">
+						{% if item.icon.url %}
+							<img src="{{ item.icon.url }}" class="relative z-20 w-12 h-12 mb-6 injectable" title="{{ item.icon.title }}" alt="icon">
+						{% endif %}
+						{% if item.title %}
+							<a href="{{ item.button.url}}" class="relative z-20 ">
+								<h3 class="pb-2 mb-2 text-2xl capitalize font-subtitle hover:text-white z-[100]">{{item.title}}
+								</h3>
+							</a>
+						{% endif %}
+						{% if item.description %}
+							<div class="relative z-20 leading-relaxed text-normal ">{{item.description}}</div>
+						{% endif %}
+						{% if item.button.url %}
+							<a href="{{ item.button.url}}" class="relative z-20 flex items-center justify-start gap-2 text-lg text-white font-subtitle hover:underline ">
+								<span>{{item.button.title}}</span>
+							</a>
+						{% endif %}
+					</article>
+				{% endfor %}
+			</div>
+			<a href="{{fields.button.url}}" class="mx-auto mt-10 font-normal text-center btn btn-primary">
+				<span class="flex flex-row items-center">
+					{{ fields.button.title }}
+				</span>
+			</a>
+		</div>
+	{% endif %}
+</section>

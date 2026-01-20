@@ -1,0 +1,50 @@
+{#
+  Title: Counter
+  Description: Basic Counter Section.
+  Category: formatting
+  Icon: backup
+  Keywords: about
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+<section class="template09-counter section-spacing bg-dark {{ block.className }}">
+	<div class="container flex mx-auto mt-8 md:!max-w-[1272px]">
+		<div class="flex flex-col flex-wrap justify-around w-full md:flex-row md:ml-[36px]">
+			<div class="z-20 flex items-center justify-start w-full p-8 md:w-3/12 bg-white contentsec">
+				<p class="mb-0 text-lg text-dark">{{ fields.upper_title }}
+					<span class="block mt-3 mb-2 text-5xl xl:text-6xl font-tagline">{{ fields.title}}</span>
+					{{fields.lower_text}}
+				</p>
+			</div>
+			<div class="flex flex-col w-full md:flex-row md:w-9/12 counters ">
+				{% for item in fields.box %}
+					<article class="flex flex-col items-center justify-center w-full text-center md:w-4/12" data-aos="fade-right" data-aos-offset="150" data-aos-delay="{{loop.index}}50" data-aos-duration="2*{{loop.index}}50" data-aos-once="true">
+						{% if item.number %}
+							<p class="flex flex-row items-center justify-center gap-1 text-white fill-secondary pt-[22px] md:pt-[0] mb-0 md:mb-4">
+								<span class="inline-block text-3xl tracking-tight md:text-4xl xl:text-6xl counter font-tagline" data-count='{{ item.number }}'>0
+								</span>
+
+								{% if loop.index == 4 %}
+									<span class="text-3xl md:text-4xl xl:text-6xl text-white font-tagline">.0</span>
+									<span class="text-3xl md:text-4xl xl:text-6xl text-white font-tagline">★</span>
+								{% endif %}
+
+								
+							</p>
+
+
+						{% endif %}
+						{% if item.title %}
+							<p class="pb-2 mb-2 text-xl text-white md:text-2xl font-header">{{item.title}}</p>
+						{% endif %}
+					</article>
+				{% endfor %}
+			</div>
+
+		</div>
+	</div>
+</section>

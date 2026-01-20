@@ -1,0 +1,365 @@
+// EXTRAS
+.underline-primary {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -0.3rem;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        @apply bg-primary;
+    }
+
+    &_short {
+        @extend .underline-primary;
+
+        &::after {
+            @apply left-1/4;
+            width: 50%;
+            max-width: 180px;
+            left: 25%;
+
+            @screen lg {
+                left: 0;
+            }
+        }
+    }
+
+    &_short_light {
+        @extend .underline-primary;
+
+        &::after {
+            width: 50%;
+            @apply bg-primary/40;
+        }
+    }
+}
+
+.headermenu {
+
+    border-radius: 100px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid #FFFFFF54;
+
+
+}
+
+.template09-main-banner {
+    border-bottom: 1px solid#FFFFFF54;
+
+    .video-background {
+        background: #21543f;
+        background-image: url('/wp-content/uploads/2024/03/hero_bg.jpg');
+        background-size: cover;
+        bottom: 0;
+        left: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: 0;
+    }
+
+    video {
+        height: 100%;
+        -o-object-fit: cover;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .form-wrap {
+        @apply bg-[#21543f75] p-10 rounded-[15px] border-[1px] border-[#FFFFFF54];
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+
+    }
+
+    .q-title {
+        @apply font-tagline text-xl md:text-[27px] uppercase text-white shadow-sm;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+
+        span {
+            @apply text-white underline;
+        }
+    }
+
+    .hero-reviews {
+        @apply inline-flex pr-4 justify-start items-center mb-6 font-header text-lg;
+
+        border-radius: 100px;
+
+        @screen sm {
+            border: 1px solid #fff;
+        }
+
+        @screen xl {
+            .rplg {
+                font-size: 18px !important;
+            }
+        }
+
+        .rplg-reviews {
+            display: flex;
+            align-items: center;
+        }
+
+        .rating-num,
+        .rev-count {
+            @apply font-button text-white underline;
+            font-family: Montserrat Semibold, sans-serif !important;
+        }
+
+        .text-rate {
+            @apply text-white;
+        }
+
+        .rplg a {
+            display: flex;
+            align-items: center;
+        }
+
+        .stars-rating {
+            @apply bg-white;
+            padding: 10px;
+            border-radius: 100px;
+            display: inline-flex;
+            margin-right: 15px;
+
+            .rplg-stars svg {
+                margin: 0 !important;
+
+                use {
+                    fill: #21543f;
+                }
+            }
+
+            .rplg-stars {
+                display: inline-flex !important;
+                @apply items-center justify-center gap-1;
+            }
+        }
+    }
+
+}
+
+.homebanner {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        right: 15px;
+        bottom: -100px;
+        background-image: url('../images/card-box-1.png');
+        z-index: 10;
+        width: 135px;
+        background-size: cover;
+        display: block;
+        height: 156px;
+
+        @screen lg {
+            width: 269px;
+            height: 311px;
+            bottom: -160px;
+        }
+    }
+}
+
+.template09-logos {
+    .logos-wrapper {
+        position: relative;
+
+        &::before {
+            content: '';
+            display: block;
+            position: absolute;
+            left: 0;
+            width: 120px;
+            height: 100%;
+            background: rgb(248, 248, 248);
+            background: linear-gradient(270deg, rgba(248, 248, 248, 0) 0%, rgba(20, 39, 55, 1) 92%);
+            z-index: 10;
+        }
+
+        &::after {
+            content: '';
+            display: block;
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 120px;
+            height: 100%;
+            background: rgb(248, 248, 248);
+            background: linear-gradient(90deg, rgba(248, 248, 248, 0) 0%, rgba(20, 39, 55, 1) 92%);
+            z-index: 10;
+        }
+    }
+}
+
+.why-us {
+
+    article {
+        border: 1px solid #FFFFFF78;
+        border-radius: 15px;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        // &.item-1 {
+        //     background-image: url('/wp-content/uploads/2024/03/Rectangle-1019-1.png');
+        // }
+
+        // &.item-2 {
+        //     background-image: url('/wp-content/uploads/2024/03/Rectangle-1020-1.png');
+        // }
+
+        // &.item-3 {
+        //     background-image: url('/wp-content/uploads/2024/03/Rectangle-1021-2.png');
+        // }
+    }
+}
+
+.template09-video {
+    video {
+        border: 1px solid #FFFFFF54;
+        border-radius: 23px;
+
+        &:hover {
+            cursor: pointer;
+
+        }
+    }
+}
+
+.template09-imagebox {
+    .services {
+        article {
+            border: 1px solid #576169;
+            border-radius: 15px;
+            background-size: cover;
+            background-repeat: no-repeat;
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                z-index: 10;
+                width: 100%;
+                display: block;
+                height: 100%;
+                background: rgb(9, 26, 40);
+                background: linear-gradient(270deg, rgb(33, 84, 63, 0.700717787114846) 0%, rgba(0, 0, 0, 0.5) 100%);
+                border-radius: 15px;
+                background-size: cover;
+            }
+        }
+
+    }
+}
+
+.template09-counter {
+
+    .contentsec {
+        border-radius: 15px;
+
+    }
+
+    .counters {
+
+
+        article {
+            border: 1px solid #fff;
+            border-radius: 15px;
+
+            @screen md {
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+            }
+
+            z-index: 4;
+
+            @apply p-8 bg-dark mt-[-22px] md:mt-[0] md:ml-[-12px];
+
+            &:nth-child(2) {
+
+                z-index: 3;
+            }
+
+            &:nth-child(3) {
+
+                z-index: 2;
+
+                & .symbol {
+                    @apply text-[1.2rem] md:text-[1.5rem] xl:text-[2rem]
+                }
+            }
+        }
+    }
+}
+
+.template09-cta .container {
+    padding: 50px;
+    border-radius: 15px;
+}
+
+.template09-cta .truck-image {
+    display: none;
+    max-width: 460px;
+    bottom: -4rem;
+    right: -3rem;
+
+    @screen md {
+        display: block;
+    }
+}
+
+.w-6rem {
+    width: 6rem;
+}
+
+.h-6rem {
+    height: 6rem;
+}
+
+#logoAndNav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 9999;
+}
+
+.template09-terms,
+.template09-privacy-policy,
+.template09-custom-sitemap,
+.template09-accessibility,
+.template09-disclaimer {
+    @apply text-white;
+}
+
+.template09-custom-sitemap .sp-wrap-cpt {
+    margin-bottom: 3rem;
+}
+
+body p {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 767px) {
+    .rplg .rplg-badge_left-fixed {
+        display: none !important;
+    }
+
+    body {
+        margin-bottom: 50px !important;
+    }
+    .mobile-btn-phone {
+        @apply bg-secondary border-none hover:bg-primary hover:text-white;
+    }
+    .mobile-btn-quote {
+        @apply border-none hover:bg-secondary;
+    }
+}

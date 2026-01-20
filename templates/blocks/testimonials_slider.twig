@@ -1,0 +1,37 @@
+{#
+  Title: Testimonials Slider
+  Description: Testimonials block
+  Category: rotatedigital-blocks
+  Icon: list-view
+  Keywords: testimonials
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+
+<section class="template09-testimonials section-spacing bg-dark {{ block.className }}">
+	<div class="container mx-auto z-10">
+		<div class="flex flex-col">
+			{% if fields.description and fields.title %}
+				<div class="container flex flex-col pb-1 mx-auto text-center lg:mb-8">
+					<h2 class="mb-4 text-3xl text-white capitalize md:text-6xl font-tagline heading-g">{{ fields.title}}</h2>
+					<p class="text-lg text-white font-body max-w-[560px] mx-auto">{{ fields.description }}</p>
+				</div>
+			{% else %}
+				{% if fields.title %}
+					<h2 class="mb-8 text-4xl font-header">{{ fields.title}}</h2>
+				{% endif %}
+				{% if fields.description %}
+					<h3 class="mb-2 tracking-wider uppercase font-header text-gray">{{ fields.description }}</h3>
+				{% endif %}
+			{% endif %}
+			<div class="testimonials">
+				{{fn('do_shortcode', fields.testimonials|striptags)}}
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,115 @@
+.menu-wrap {
+    @apply font-menu;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    box-shadow: none;
+    width: auto;
+    height: auto;
+    background: transparent;
+    right: 0;
+    padding: 0;
+    align-items: center;
+
+    nav {
+        list-style: none;
+        margin-top: 0;
+        margin-bottom: 0;
+        flex-direction: row;
+
+
+        .top-menu-link {
+            margin-bottom: 0;
+            transition: .3s ease;
+            margin-right: 1.1rem;
+
+            .drop-menu {
+                width: max-content;
+                display: none;
+
+                .dropdown-link {
+                    @apply text-white;
+
+                    &:hover {
+                        @apply underline;
+                    }
+                }
+            }
+
+            &:hover {
+                @apply underline;
+                transition: .3s ease;
+                position: relative;
+
+                .drop-menu {
+                    @apply bg-primary;
+                    position: absolute;
+                    top: 2.2rem;
+                    left: .3rem;
+                    opacity: 1;
+                    display: block;
+                    padding: 1rem 0;
+                    opacity: 0.95;
+                    border-radius: 2px;
+                    box-shadow: -1px 11px 18px -2px rgba(0, 0, 0, 0.75);
+                    z-index: 2;
+
+                    >nav-link {
+                        @apply text-black;
+                    }
+
+                    &::before {
+                        content: '';
+                        top: -1rem;
+                        left: 0;
+                        height: 1.5rem;
+                        width: 100%;
+                        background: transparent;
+                        position: absolute;
+                    }
+                }
+            }
+        }
+
+    }
+
+}
+
+.drop-menu {
+	
+}
+
+.dropdown-link {
+	position: relative;
+	padding: 0 1rem;
+}
+
+.drop-grand-menu {
+	display: none;
+	background-color: #000;
+	position: absolute;
+	width: 200px;
+	top: 0;
+	left: 100%;
+	padding: 1rem;
+	opacity: .95;
+	border-radius: 2px;
+	box-shadow: -1px 11px 18px -2px rgba(0, 0, 0, .75);
+	z-index: 2;
+}
+
+.drop-grand-mobile-menu {
+	padding: 20px 0 0 20px;
+}
+
+.menu-item-has-children .dropdown-link:hover > .drop-grand-menu {
+	display: block;
+}
+
+.dropdown-grand-link a {
+	color: #fff !important;
+}
+
+.dropdown-grand-link a:hover {
+	color: rgba(126, 95, 54, 1) !important;
+}

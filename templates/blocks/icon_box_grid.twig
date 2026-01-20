@@ -1,0 +1,60 @@
+{#
+  Title: Icon Box Grid
+  Description: A grid section with icon boxes.
+  Category: formatting
+  Icon: grid-view
+  Keywords: about
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+<section class="template09-iconbox section-spacing  {{ block.className }}">
+	{% if fields.upper_title and fields.title %}
+		<div class="container flex flex-col pb-1 mx-auto mb-8 text-center">
+			<h2 class="mb-4 text-3xl text-white capitalize md:text-6xl font-tagline heading-g">{{ fields.title}}</h2>
+			<p class="text-lg text-white font-body">{{ fields.upper_title }}</p>
+		</div>
+	{% else %}
+		{% if fields.upper_title %}
+			<h3 class="mb-2 tracking-wider uppercase font-header text-gray">{{ fields.upper_title }}</h3>
+		{% endif %}
+		{% if fields.title %}
+			<h2 class="mb-8 text-4xl font-header">{{ fields.title}}</h2>
+		{% endif %}
+	{% endif %}
+	{% if fields.box %}
+		<div class="container grid grid-cols-1 gap-6 mx-auto mt-8 md:grid-cols-2 lg:grid-cols-3 why-us">
+			{% for item in fields.box %}
+				<article class="w-full relative px-4 py-12 mx-auto text-center item-{{loop.index}}">
+					{% if item.icon.url %}
+						<img src="{{ item.icon.url }}" title="{{ item.icon.title }}" alt="{{ item.icon.alt }}" class="w-12 h-12 mx-auto mb-6 injectable fill-primary lg:mb-12">
+					{% endif %}
+					{% if item.title %}
+						<h3 class="pb-2 mb-4 text-2xl text-white font-subtitle ">{{item.title}}
+						</h3>
+					{% endif %}
+					{% if item.description %}
+						<div class="text-white text-[18px] font-body">{{item.description}}</div>
+					{% endif %}
+					{% if item.button %}
+						<a href="{{ item.button.url}}" class="flex items-center mx-auto mb-4 font-medium tracking-wider text-center uppercase btn-primary text-primary fill-primary w-content">{{item.button.title}}
+						</a>
+					{% endif %}
+				</article>
+			{% endfor %}
+
+
+		</div>
+		<div class="container flex items-center w-full mx-auto mt-12">
+			<a href="{{fields.button.url}}" class="mx-auto mb-6 font-normal text-center btn btn-primary">
+				<span class="flex flex-row items-center">
+					{{ fields.button.title }}
+				</span>
+			</a>
+		</div>
+	{% endif %}
+</section>

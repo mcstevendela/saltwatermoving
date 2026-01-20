@@ -1,0 +1,48 @@
+{#
+  Title: Progress Steps
+  Description: Progress Steps Section.
+  Category: formatting
+  Icon: clock
+  Keywords: about
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+<section class="template09-progress section-spacing {{ block.className }}">
+	{% if fields.description and fields.title %}
+		<div class="container flex flex-col pb-1 mx-auto text-center lg:mb-8">
+			<h2 class="mb-4 text-3xl text-white capitalize md:text-6xl font-tagline">{{ fields.title}}</h2>
+			<p class="text-lg text-white font-body max-w-[560px] mx-auto">{{ fields.description }}</p>
+		</div>
+	{% else %}
+		{% if fields.title %}
+			<h2 class="mb-8 text-3xl text-white text-center capitalize md:text-6xl font-tagline">{{ fields.title}}</h2>
+		{% endif %}
+		{% if fields.description %}
+			<p class="text-lg text-white font-body max-w-[560px] mx-auto">{{ fields.description }}</p>
+		{% endif %}
+	{% endif %}
+	{% if fields.box %}
+	<div class="container mx-auto flex mt-[4rem]">
+		<div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+			{% for item in fields.box %}
+			<article class="text-center p-6 mx-auto" data-aos="fade-up" data-aos-offset="150"
+				data-aos-delay="{{loop.index}}50" data-aos-duration="2*{{loop.index}}50" data-aos-once="true">
+				{% if item.icon %}
+					<img src="{{ item.icon.url }}" class="w-6rem h-6rem mx-auto mb-6" title="{{ item.icon.title }}" alt="icon">
+				{% endif %}
+				{% if item.title %}
+					<h3 class="pb-2 mb-2 text-2xl text-white capitalize font-subtitle hover:text-primary">{{item.title}}</h3>
+				{% endif %}
+				{% if item.description %}
+					<div class="relative z-20 leading-relaxed text-white text-normal">{{item.description}}</div>
+				{% endif %}
+			</article>
+			{% endfor %}
+		</div>
+	</div>
+	{% endif %}
+</section>

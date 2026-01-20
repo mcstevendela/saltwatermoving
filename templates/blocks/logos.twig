@@ -1,0 +1,71 @@
+{#
+  Title: Logos
+  Description: A custom logos section
+  Category: formatting
+  Icon: podio
+  Keywords: about
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+<section class="template09-logos section-spacing {{ block.className }}">
+	<article class="flex flex-wrap pt-12 text-center md:pt-32">
+		<div class="container mx-auto">
+			{% if fields.upper_title and fields.title %}
+				<div class="flex flex-col w-full pb-1 mb-4 text-center lg:mb-6">
+					<h2 class="mb-4 text-3xl text-white capitalize md:text-6xl font-tagline heading-g">{{ fields.title}}</h2>
+					<p class="text-lg text-white font-body">{{ fields.upper_title }}</p>
+				</div>
+			{% else %}
+				{% if fields.upper_title %}
+					<h3 class="mb-2 tracking-wider uppercase font-header text-gray">{{ fields.upper_title }}</h3>
+				{% endif %}
+				{% if fields.title %}
+					<h2 class="mb-4 text-4xl font-header">{{ fields.title}}</h2>
+				{% endif %}
+			{% endif %}
+		</div>
+		{% if fields.slider_layout %}
+			<div class="max-w-[1500px] px-8 mx-auto w-full">
+				<div class="w-full logos-wrapper ">
+					<div class="w-full overflow-hidden logos">
+						<div class="swiper-wrapper">
+							{% for logos in fields.logos %}
+								<div class="w-full mb-8 swiper-slide md:mb-4 lg:mb-0">
+									{% if logos.link %}
+										<div class="flex items-center justify-center py-6 px-8 bg-white rounded-2xl h-[180px]">
+											<a href="{{ logos.link.url }}" target="_blank">
+												<img class="object-contain w-full h-20 " title="{{ logos.image.title }}" alt="{{ logos.image.alt }}" src="{{ logos.image.url}}">
+											</a>
+										</div>
+									{% else %}
+										<div class="flex items-center justify-center py-6 px-8 bg-white rounded-2xl h-[180px]">
+											<img class="w-auto" title="{{ logos.image.title }}" alt="{{ logos.image.alt }}" src="{{ logos.image.url}}">
+
+										</div>
+									{% endif %}
+								</div>
+							{% endfor %}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	{% else %}
+		<div class="flex flex-row flex-wrap justify-around w-full mt-4" data-aos="fade-up" data-aos-offset="150" data-aos-delay="250" data-aos-duration="450" data-aos-once="true">
+			{% for logos in fields.logos %}
+				{% if logos.link %}
+					<a href="{{ logos.link.url }}" target="_blank">
+						<img class="flex object-contain w-auto p-2 h-28" title="{{ logos.image.title }}" alt="{{ logos.image.alt }}" src="{{ logos.image.url}}">
+					</a>
+				{% else %}
+					<img class="flex object-contain w-auto p-2 h-28" title="{{ logos.image.title }}" alt="{{ logos.image.alt }}" src="{{ logos.image.url}}">
+				{% endif %}
+			{% endfor %}
+		</div>
+	{% endif %}
+</article></section>

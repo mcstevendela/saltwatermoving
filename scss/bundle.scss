@@ -1,0 +1,48 @@
+@use 'plugins/swiper';
+
+@use 'components/fonts';
+@use 'components/colors';
+@use 'components/images';
+@use 'components/typography';
+@use 'components/buttons';
+@use 'components/spacing';
+@use 'components/grid';
+@use 'components/menu';
+@use 'components/mobile';
+@use 'components/responsive';
+@use 'components/transitions';
+@use 'components/extras';
+@use 'components/forms';
+@use 'components/wpadmin';
+@use 'components/fluentforms';
+
+@use 'core/core';
+
+@use 'blocks/google-rating';
+@use 'blocks/main_banner';
+@use 'blocks/banner';
+@use 'blocks/services';
+@use 'blocks/reputation';
+@use 'blocks/testimonials';
+@use 'blocks/process';
+@use 'blocks/sidebaraside';
+@use 'blocks/faq';
+
+
+
+@use 'blocks/review';
+@use 'blocks/about';
+@use 'blocks/offer';
+@use 'blocks/contact';
+@use 'blocks/footer';
+
+$sm: 640px;
+$md: 768px;
+$lg: 1024px;
+$xl: 1280px;
+$xxl: 1536px;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind variants;

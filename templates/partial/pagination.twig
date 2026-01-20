@@ -1,0 +1,51 @@
+{% if pagination %}
+<nav class="pagination-nav" aria-label="Pagination Navigation">
+  <ul class="pagination flex items-center justify-center space-x-2">
+    
+    {# Previous Page #}
+    {% if pagination.prev %}
+      <li class="page-item">
+        <a href="{{ pagination.prev.link }}" 
+           class="page-link flex items-center justify-center w-10 h-10 bg-white border border-primary text-primary hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 rounded">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </a>
+      </li>
+    {% endif %}
+    
+    {# Page Numbers #}
+    {% for page in pagination.pages %}
+      <li class="page-item">
+        {% if page.current %}
+          <span class="page-link current flex items-center justify-center w-10 h-10 bg-primary border border-primary text-white font-semibold rounded">
+            {{ page.title }}
+          </span>
+        {% elseif page.title == '…' %}
+          <span class="page-link dots flex items-center justify-center w-10 h-10 text-primary">
+            {{ page.title }}
+          </span>
+        {% else %}
+          <a href="{{ page.link }}" 
+             class="page-link flex items-center justify-center w-10 h-10 bg-white border border-primary text-primary hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 rounded">
+            {{ page.title }}
+          </a>
+        {% endif %}
+      </li>
+    {% endfor %}
+    
+    {# Next Page #}
+    {% if pagination.next %}
+      <li class="page-item">
+        <a href="{{ pagination.next.link }}" 
+           class="page-link flex items-center justify-center w-10 h-10 bg-white border border-primary text-primary hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 rounded">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      </li>
+    {% endif %}
+    
+  </ul>
+</nav>
+{% endif %}

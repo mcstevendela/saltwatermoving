@@ -1,0 +1,12 @@
+<article class="tease group tease-{{post.post_type}}" id="tease-{{post.ID}}">
+	{% block content %}
+		{% if post.thumbnail %}
+			<div class="post-thumbnail mb-4">
+				<a href="{{post.link}}">
+					<img src="{{post.thumbnail.src}}" alt="{{post.title}}" class="w-full h-48 object-cover rounded-lg" />
+				</a>
+			</div>
+		{% endif %}
+		<p class="font-header-light font-semibold text-black group-hover:text-primary text-lg md:text-2xl leading-[133%] mb-0"><a href="{{post.link}}">{{post.title}}</a></p>
+	{% endblock %}
+</article>

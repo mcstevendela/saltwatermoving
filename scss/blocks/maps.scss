@@ -1,0 +1,11 @@
+.template09-map {
+    .location-wrapper {
+        position: absolute;
+        left: .5rem;
+        min-width: 305px;
+
+    }
+    iframe.place-cards {
+        display: none !important;
+    }
+}

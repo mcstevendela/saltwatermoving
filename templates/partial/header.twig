@@ -1,0 +1,40 @@
+{# --------- VERSION 1 ------------- #}
+<section id="logoAndNav" class="w-full">
+	<div class="absolute z-40 w-full pt-2">
+		<div id="headermenu" class="container mx-auto headermenu">
+			<!-- Nav -->
+			<div
+				class="z-20 flex flex-row items-center px-2 py-6">
+				<!-- Logo -->
+				<div class="mr-auto logo-wrapper">
+					<a href="{{ site.link }}">
+						{% include 'partial/logo.twig' %}
+					</a>
+				</div>
+				<!-- End Logo -->
+				{% if global.header.button %}
+					<a href="{{global.header.button.url}}" class="btn mx-auto xs:mr-0 group {{global.header.button_version}} inline-block lg:hidden"><img class="inline-block object-contain w-10 h-6 injectable fill-dark group-hover:fill-white" src="{{ global.header.mobile_icon.url}}" title="{{ global.header.mobile_icon.title }}" alt="{{ globalheader.mobile_icon.alt }}"><span class="hidden ml-1 md:inline-block">{{global.header.button.title }}</span>
+					</a>
+				{% endif %}
+				<div class="z-10 flex flex-row lg:flex-col lg:pr-0 ml-4">
+					<div class="z-10 flex flex-row items-center mr-auto lg:flex-col lg:pr-0">
+						<div class="inline-block mobile-menu v1 lg:hidden">
+							{% include 'partial/mobile-menu.twig'%}
+						</div>
+						<!-- Navigation -->
+						<div class="hidden desktop-menu v1 text-secondary lg:inline-block ">
+							{% include 'partial/menu.twig'%}
+						</div>
+						<!-- End Navigation -->
+					</div>
+					<!-- End Navigation -->
+				</div>
+				{% if global.header.button %}
+					<a href="{{global.header.button.url}}" class="btn mx-auto xs:mr-0 group {{global.header.button_version}} hidden lg:inline-block"><img class="inline-block object-contain w-10 h-6 injectable fill-dark group-hover:fill-white" src="{{ global.header.mobile_icon.url}}" title="{{ global.header.mobile_icon.title }}" alt="{{ globalheader.mobile_icon.alt }}"><span class="hidden ml-1 md:inline-block">{{global.header.button.title }}</span>
+					</a>
+				{% endif %}
+			</div>
+			<!-- End Nav -->
+		</div>
+	</div>
+</section>
