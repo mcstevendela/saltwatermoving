@@ -123,17 +123,21 @@ AOS.init();
     let sliderOpen = $('.openSlide');
     sliderOpen.hide();
     sliderOpen.eq(0).show();
+    $('.questions.active').eq(0).find('.icon').addClass('rotate-180');
+    
     $('.questions').on('click', function () {
-      let dataNo = $(this).attr('data-no');
-      let xy = $(this);
-      $('.content').each(function() {
-        let eachdatano = $(this).attr('data-no');
-        if (dataNo == eachdatano) {
-          xy.next().slideToggle();
-          xy.addClass('active');
-          xy.find('.icon').toggleClass("rotate-180");
-        }
-      })
+      let $clickedQuestion = $(this);
+      let $clickedContent = $clickedQuestion.next('.openSlide');
+      let isActive = $clickedQuestion.hasClass('active');
+      
+      // Close all other questions
+      $('.questions').not($clickedQuestion).removeClass('active').find('.icon').removeClass('rotate-180');
+      $('.openSlide').not($clickedContent).slideUp();
+      
+      // Toggle the clicked question
+      $clickedQuestion.toggleClass('active');
+      $clickedQuestion.find('.icon').toggleClass('rotate-180');
+      $clickedContent.slideToggle();
     })
   });
   

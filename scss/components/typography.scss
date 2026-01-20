@@ -17,7 +17,7 @@ p {
 .template09-simplecontent {
     @apply text-white;
     ul {
-        @apply w-full md:w-10/12 lg:w-10/12 xl:w-10/12 mx-auto text-center font-body px-10;
+        @apply w-full mx-auto text-center font-body px-10;
         list-style: disc;
         list-style-position: inside !important;
         margin-bottom: 2.3rem;
@@ -50,7 +50,29 @@ p {
         }
     }
     a {    
-        @apply hover:text-primary;
         display: inline-block;
+    }
+    h2, h3, h4, h5, h6 {
+        @apply text-white font-header mb-4;
+    }
+
+    h2 {
+        @apply font-header text-4xl lg:text-5xl mb-4;
+    }
+
+    h3 {
+        @apply text-xl;
+    }
+
+    h4 {
+        @apply text-lg;
+    }
+
+    h5 {
+        @apply text-lg;
+    }
+
+    a {
+        @apply underline;
     }
 }
