@@ -30,7 +30,7 @@ a {
 
 .btn-secondary {
     @extend .btn;
-    @apply bg-white text-dark fill-dark rounded-full border-2 border-white;
+    @apply bg-white text-dark fill-dark rounded-full border-2 border-secondary;
 
     &:hover {
         @apply bg-secondary text-white fill-secondary border-2 border-white;

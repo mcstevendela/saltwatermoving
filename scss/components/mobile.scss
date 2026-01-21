@@ -1,7 +1,7 @@
 //   MOBILE
     .mobile-menu {
         .mobile-menu-wrap {
-            @apply bg-primary text-secondary;
+            @apply bg-secondary text-white;
             padding: 1.5rem;
             transition: .3s ease;
             overflow: hidden;
@@ -36,7 +36,7 @@
             }
 
             .drop-menu {
-                @apply bg-primary;
+                @apply bg-secondary;
                 height: 100%;
                 width: 100%;
                 left: 100%;
@@ -64,7 +64,7 @@
             display: inline-block;
 
             .mobile-icon {
-                @apply bg-primary;
+                @apply bg-white;
                 width: 20px;
                 height: 2px;
                 top: 12px;
