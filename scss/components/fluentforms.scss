@@ -8,19 +8,19 @@
     }
 
     .ff-btn-secondary {
-        @apply font-button bg-secondary border-2 border-white;
+        @apply font-button bg-yellow;
         transition: all .3s;
         text-decoration: none;
         width: 100%;
         border-radius: 100px;
         padding: .65rem 2rem;
         text-transform: capitalize;
-        font-size: 1rem;
+        font-size: 1.25rem;
         margin-top: 1rem;
 
 
         &:hover {
-            @apply bg-white border-2 border-white text-secondary;
+            @apply bg-white text-secondary;
 
         }
 

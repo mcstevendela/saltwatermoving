@@ -65,21 +65,8 @@
             }
         }
 
-        .fluentform {
-            .fluentform .ff-el-form-control {
-                @apply bg-white text-gray rounded-3xl;
-            }
-
-            .ff_submit_btn_wrapper {
-                margin-bottom: 0 !important;
-                margin-top: 1rem !important;
-
-                .btn {
-                    @extend .btn-ghost_light !optional;
-                    @apply font-medium hover:text-white;
-                    width: 100%;
-                }
-            }
+        #fluentform_3 .ff-btn-secondary {
+            @apply text-base text-white hover:text-secondary;
         }
     }
 }

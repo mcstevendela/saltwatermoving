@@ -250,10 +250,20 @@
                 width: 100%;
                 display: block;
                 height: 100%;
-                background: rgb(9, 26, 40);
-                background: linear-gradient(270deg, rgb(33, 84, 63, 0.700717787114846) 0%, rgba(0, 0, 0, 0.5) 100%);
+                background: rgb(33, 84, 63);
+                background: none;
                 border-radius: 15px;
                 background-size: cover;
+            }
+
+            &:nth-child(4n+1)::after,
+            &:nth-child(4n)::after {
+                background: linear-gradient(270deg, rgb(33, 84, 63, 0.9) 0%, rgba(0, 0, 0, 0.6) 100%);
+            }
+
+            &:nth-child(4n+2)::after,
+            &:nth-child(4n+3)::after {
+                background: linear-gradient(270deg, rgba(0, 0, 0, 0.6) 0%, rgb(33, 84, 63, 0.9) 100%);
             }
         }
 
@@ -363,3 +373,18 @@ body p {
         @apply border-none hover:bg-secondary;
     }
 }
+
+.rplg .rplg-url {
+    color: #ffffff !important;
+}
+
+h2 {
+    span {
+        @apply text-yellow;
+    }
+}
+
+.error404 .template09-main-banner {
+    @apply pt-40;
+}
+

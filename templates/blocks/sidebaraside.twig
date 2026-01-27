@@ -33,7 +33,7 @@
 			{% endfor %}
 		</div>
 		<aside class="sidebar flex-col w-full h-fit lg:w-[20rem] lg:mx-auto">
-			<div class="form-wrapper px-8 py-10 mb-8 bg-primary text-white rounded-2xl border-primary border-2" data-aos="fade-left" data-aos-offset="-150" data-aos-delay="450" data-aos-duration="650" data-aos-once="true">
+			<div class="form-wrapper px-8 py-10 mb-8 bg-blue text-white rounded-2xl border-white border-2" data-aos="fade-left" data-aos-offset="-150" data-aos-delay="450" data-aos-duration="650" data-aos-once="true">
 				{% for row in fields.sidebar_row %}
 					{% if row.form_code %}
 						{% if row.form_title %}
@@ -43,7 +43,7 @@
 					{% endif %}
 				{% endfor %}
 			</div>
-			<div class="menu-wrapper px-8 py-10 bg-primary text-light rounded-2xl mb-12" data-aos="fade-left" data-aos-offset="-150" data-aos-delay="250" data-aos-duration="550" data-aos-once="true">
+			<div class="menu-wrapper px-8 py-10 bg-blue text-light rounded-2xl mb-12 border-white border-2" data-aos="fade-left" data-aos-offset="-150" data-aos-delay="250" data-aos-duration="550" data-aos-once="true">
 				{% for row in fields.sidebar_row %}
 					{% if row.menu_title %}
 						<h3 class="font-header text-2xl mb-4 text-white">{{row.menu_title}}</h3>

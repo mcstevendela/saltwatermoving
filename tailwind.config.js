@@ -58,6 +58,8 @@ module.exports = {
         dark: "#21543f",
         darker: "#091a28",
         white: "#ffffff",
+        yellow: "#de9e32",
+        blue: "#87a5bf"
       },
       padding: {
         14: "3.5rem",

@@ -19,21 +19,21 @@ a {
 
 .btn-primary {
     @extend .btn;
-    @apply bg-secondary text-white rounded-full fill-white border-2 border-white;
+    @apply bg-yellow text-white rounded-full fill-white;
     transition: all .3s;
 
 
     &:hover {
-        @apply border-white fill-secondary rounded-full text-secondary bg-white border-2;
+        @apply lg:fill-secondary lg:rounded-full lg:text-secondary lg:bg-white;
     }
 }
 
 .btn-secondary {
     @extend .btn;
-    @apply bg-white text-dark fill-dark rounded-full border-2 border-secondary;
+    @apply bg-yellow text-white fill-white rounded-full;
 
     &:hover {
-        @apply bg-secondary text-white fill-secondary border-2 border-white;
+        @apply lg:bg-white lg:text-secondary lg:fill-secondary;
         cursor: pointer;
 
     }
@@ -47,7 +47,7 @@ a {
     position: relative;
 
     &:hover {
-        @apply text-white bg-secondary border-secondary;
+        @apply lg:text-white lg:bg-secondary lg:border-secondary;
         cursor: pointer;
     }
 
@@ -57,7 +57,7 @@ a {
     }
 
     &_light:hover {
-        @apply border-secondary text-secondary;
+        @apply lg:border-secondary lg:text-secondary;
     }
 
 }
@@ -71,7 +71,7 @@ a {
         @apply text-primary;
 
         &:hover {
-            @apply text-primary;
+            @apply lg:text-primary;
         }
     }
 }

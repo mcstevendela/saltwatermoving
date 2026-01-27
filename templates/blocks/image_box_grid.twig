@@ -45,8 +45,14 @@
 							<div class="relative z-20 leading-relaxed text-normal ">{{item.description}}</div>
 						{% endif %}
 						{% if item.button.url %}
-							<a href="{{ item.button.url}}" class="relative z-20 flex items-center justify-start gap-2 text-lg text-white font-subtitle hover:underline ">
-								<span>{{item.button.title}}</span>
+							<a href="{{ item.button.url}}" class="relative z-20 flex items-center justify-start gap-2 text-lg text-yellow font-subtitle hover:underline ">
+								<span class="text-yellow">{{item.button.title}}</span>
+								<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" x="0px" y="0px" viewBox="0 0 24 24" style="enable-background:new 0 0 24 24;" xml:space="preserve" class="inline-block w-6 h-6 injectable fill-primary">
+									<style type="text/css">
+										.st0{fill:#de9e32;}
+									</style>
+									<path class="st0" d="M6,16.6l8.2-8.2H7.8v-2h9.8v9.8h-2V9.8L7.4,18L6,16.6z"></path>
+								</svg>
 							</a>
 						{% endif %}
 					</article>
