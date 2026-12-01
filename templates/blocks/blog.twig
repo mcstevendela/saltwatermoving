@@ -30,12 +30,13 @@
 	</div>
 	<div class="container mx-auto flex flex-row flex-wrap">
 		{# posts #}
-		{% set limit = fields.posts_per_view %}
-		{% set posts = {'category':category_id, 'numberposts':limit} %}
-		{# {% set posts = {'category':category_id, 'numberposts':'-1', 'posts_per_page': '6'} %} #}
-		{% for post in fn('get_posts', posts ) %}
-
+		{% set pg = fn('rd_blog_pagination_state') %}
 		{% set category_id = fields.blog.term_id %}
+		{% set args = {'category': category_id, 'numberposts': fields.posts_per_view} %}
+		{% if pg %}
+			{% set args = args|merge({'offset': (pg.paged - 1) * pg.per}) %}
+		{% endif %}
+		{% for post in fn('get_posts', args) %}
 		{% set link = fn('get_permalink', post.ID) %}
 		{% set thumbnail_url = fn('get_the_post_thumbnail_url', post.ID ) %}
 		<article class="w-full lg:w-4/12 flex text-center lg:text-left p-4" data-aos="fade-up" data-aos-offset="-250"
@@ -61,27 +62,27 @@
 			</div>
 		</article>
 		{% endfor %}
-		<div class="tool-pagination">
-			{% if posts.pagination.prev %}
-			<a href="{{posts.pagination.prev.link}}"
-				class="prev {{posts.pagination.prev.link|length ? '' : 'invisible'}}">Prev</a>
+		{% if pg and pg.max > 1 %}
+		<nav class="tool-pagination w-full flex justify-center items-center gap-4 mt-10" aria-label="Blog pagination">
+			{% if pg.paged > 1 %}
+			<a href="{{ pg.urls[pg.paged - 1] }}" rel="prev" class="prev">Prev</a>
 			{% endif %}
-			<ul class="pages">
-				{% for page in posts.pagination.pages %}
+			<ul class="pages flex items-center">
+				{% for n in 1..pg.max %}
 				<li>
-					{% if page.link %}
-					<a href="{{page.link}}" class="{{page.class}}">{{page.title}}</a>
+					{% if n == pg.paged %}
+					<span class="btn-primary current font-semibold" aria-current="page">{{ n }}</span>
 					{% else %}
-					<span class="{{page.class}}">{{page.title}}</span>
+					<a href="{{ pg.urls[n] }}">{{ n }}</a>
 					{% endif %}
 				</li>
 				{% endfor %}
 			</ul>
-			{% if posts.pagination.next %}
-			<a href="{{posts.pagination.next.link}}"
-				class="next {{posts.pagination.next.link|length ? '' : 'invisible'}}">Next</a>
+			{% if pg.paged < pg.max %}
+			<a href="{{ pg.urls[pg.paged + 1] }}" rel="next" class="next">Next</a>
 			{% endif %}
-		</div>
+		</nav>
+		{% endif %}
 		{% if fields.button %}
 		<a href="{{fields.button.url}}" class="mx-auto btn btn-primary mt-10">{{fields.button.title}}</a>
 		{% endif %}

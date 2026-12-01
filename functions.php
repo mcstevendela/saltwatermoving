@@ -392,3 +392,104 @@ function filter_search_results($query) {
     return $query;
 }
 add_action('pre_get_posts', 'filter_search_results');
+
+/**
+ * Blog block pagination.
+ * Pagination is only enabled when the block's "Posts per view" is 6 or 9.
+ * Returns null when the current page has no paginated blog block.
+ */
+function rd_find_blog_block($blocks) {
+	foreach ($blocks as $b) {
+		if ($b['blockName'] === 'acf/blog') {
+			return $b;
+		}
+		if (!empty($b['innerBlocks']) && ($found = rd_find_blog_block($b['innerBlocks']))) {
+			return $found;
+		}
+	}
+	return null;
+}
+
+function rd_blog_pagination_state() {
+	static $state = false;
+	if ($state !== false) {
+		return $state;
+	}
+	$state = null;
+	if (is_admin() || !is_singular()) {
+		return $state;
+	}
+	$post = get_queried_object();
+	if (!$post || !has_block('acf/blog', $post)) {
+		return $state;
+	}
+	$block = rd_find_blog_block(parse_blocks($post->post_content));
+	$data  = $block['attrs']['data'] ?? [];
+	$per   = (int) ($data['posts_per_view'] ?? 0);
+	if (!in_array($per, [6, 9], true)) {
+		return $state;
+	}
+	$cat   = (int) ($data['blog'] ?? 0);
+	$q     = new WP_Query([
+		'post_type'      => 'post',
+		'cat'            => $cat ?: null,
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+		'no_found_rows'  => false,
+	]);
+	$total = (int) $q->found_posts;
+	$max   = max(1, (int) ceil($total / $per));
+	$paged = max(1, (int) get_query_var('paged'));
+	$base  = trailingslashit(strtok(get_permalink($post), '?'));
+	$urls = [];
+	for ($n = 1; $n <= $max; $n++) {
+		$urls[$n] = $n > 1 ? $base . 'page/' . $n . '/' : $base;
+	}
+	$state = [
+		'per'   => $per,
+		'cat'   => $cat,
+		'max'   => $max,
+		'paged' => $paged,
+		'base'  => $base,
+		'urls'  => $urls,
+	];
+	return $state;
+}
+
+// 404 for pages past the last one.
+add_action('template_redirect', function () {
+	$s = rd_blog_pagination_state();
+	if ($s && $s['paged'] > $s['max']) {
+		global $wp_query;
+		$wp_query->set_404();
+		status_header(404);
+		nocache_headers();
+		include get_404_template();
+		exit;
+	}
+}, 5);
+
+// Self-referencing canonical + rel prev/next.
+add_action('wp', function () {
+	if (rd_blog_pagination_state()) {
+		remove_action('wp_head', 'rel_canonical');
+		add_filter('wpseo_canonical', '__return_false');
+		add_filter('wpseo_prev_rel_link', '__return_false');
+		add_filter('wpseo_next_rel_link', '__return_false');
+		add_filter('rank_math/frontend/canonical', '__return_false');
+	}
+});
+add_action('wp_head', function () {
+	$s = rd_blog_pagination_state();
+	if (!$s || $s['paged'] > $s['max']) {
+		return;
+	}
+	$u = $s['urls'];
+	echo '<link rel="canonical" href="' . esc_url($u[$s['paged']]) . '" />' . "\n";
+	if ($s['paged'] > 1) {
+		echo '<link rel="prev" href="' . esc_url($u[$s['paged'] - 1]) . '" />' . "\n";
+	}
+	if ($s['paged'] < $s['max']) {
+		echo '<link rel="next" href="' . esc_url($u[$s['paged'] + 1]) . '" />' . "\n";
+	}
+}, 1);
